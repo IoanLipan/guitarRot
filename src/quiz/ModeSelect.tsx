@@ -1,6 +1,9 @@
 import { QUIZ_DIFFICULTIES, type ProgressState, type QuizDifficulty } from '@/progress';
 import { tapHaptic } from '@/app/haptics';
 import { MiniPicks } from '@/game/MiniPicks';
+import { isQuizLocked } from '@/plus/gate';
+import { PlusLock } from '@/plus/PlusLock';
+import { usePlus } from '@/plus/PlusProvider';
 import { ChevronRightIcon } from '@/ui/icons';
 import { stagger } from '@/ui/motion';
 import { describeDifficulty, DIFFICULTY_NAME } from './difficultyCopy';
@@ -49,6 +52,7 @@ function DifficultyCard({
   onChoose: (difficulty: QuizDifficulty) => void;
 }) {
   const look = LOOK[difficulty];
+  const locked = isQuizLocked(usePlus().status, difficulty);
   const played = best.runs > 0;
   return (
     <button
@@ -77,6 +81,7 @@ function DifficultyCard({
           ) : (
             <span className={`text-xs leading-tight ${look.dim}`}>Not played yet</span>
           )}
+          {locked && <PlusLock className={look.dim} />}
         </span>
       </span>
       <span className={`text-[13px] leading-snug ${look.line}`}>{describeDifficulty(difficulty)}</span>

@@ -4,6 +4,8 @@ import type { AudioEngine } from '@/audio';
 import type { ProgressHandle } from '@/app/useProgress';
 import type { QuizLayer } from '@/app/useBackButton';
 import { ConfirmDialog } from '@/game/ConfirmDialog';
+import { isQuizLocked } from '@/plus/gate';
+import { usePlus } from '@/plus/PlusProvider';
 import { FreePractice } from './FreePractice';
 import { ModeSelect } from './ModeSelect';
 import { QuizRun, type RunPhase } from './QuizRun';
@@ -55,6 +57,17 @@ export function Quiz({
   // Leaving the tab ends whatever it was holding.
   useEffect(() => () => report.current?.('select'), []);
 
+  const plus = usePlus();
+  /** Every way into a run, "Play again" included, so the paywall is asked in one place. */
+  function startRun(difficulty: QuizDifficulty, round: number) {
+    if (isQuizLocked(plus.status, difficulty)) {
+      plus.openPaywall('quiz');
+      return;
+    }
+    setRunPhase('run');
+    setView({ name: 'run', difficulty, round });
+  }
+
   const toSelect = useCallback(() => {
     setView({ name: 'select' });
     setRunPhase('run');
@@ -88,10 +101,7 @@ export function Quiz({
       {view.name === 'select' && (
         <ModeSelect
           state={progress.state}
-          onChoose={(difficulty) => {
-            setRunPhase('run');
-            setView({ name: 'run', difficulty, round: 1 });
-          }}
+          onChoose={(difficulty) => startRun(difficulty, 1)}
           onPractice={() => setView({ name: 'practice' })}
         />
       )}
@@ -104,10 +114,7 @@ export function Quiz({
           engine={engine}
           progress={progress}
           onQuit={() => askToQuit(toSelect)}
-          onAgain={() => {
-            setRunPhase('run');
-            setView({ name: 'run', difficulty: view.difficulty, round: view.round + 1 });
-          }}
+          onAgain={() => startRun(view.difficulty, view.round + 1)}
           onChangeDifficulty={toSelect}
           onPhaseChange={setRunPhase}
         />

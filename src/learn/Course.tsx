@@ -3,6 +3,9 @@ import { fillTransform, stagger } from '@/ui/motion';
 import { ArrowRightIcon, CheckIcon } from '@/ui/icons';
 import type { Lesson } from '@/content';
 import { useInstrument } from '@/instrument';
+import { isLessonLocked } from '@/plus/gate';
+import { PlusLock } from '@/plus/PlusLock';
+import { usePlus } from '@/plus/PlusProvider';
 import { RichText } from './steps/RichText';
 
 export type CourseProps = {
@@ -30,12 +33,13 @@ function groupByUnit(lessons: readonly Lesson[]): { unit: string; lessons: { les
 
 /**
  * The course as a list: how far you are, one big button for what to do next,
- * and every lesson underneath. Nothing is locked. The next lesson is
- * highlighted, never gated, so you can jump to chords on day one or redo an
- * old lesson whenever you like.
+ * and every lesson underneath. The next lesson is highlighted, never gated by
+ * order, so you can jump to chords on day one or redo an old lesson whenever you
+ * like. Where there is a paywall, lessons that need Plus carry a lock.
  */
 export function Course({ lessons, done, onOpen }: CourseProps) {
   const instrument = useInstrument();
+  const { status: plus } = usePlus();
   const doneIds = new Set(done);
   const doneCount = lessons.filter((lesson) => doneIds.has(lesson.id)).length;
   const next = lessons.find((lesson) => !doneIds.has(lesson.id));
@@ -111,6 +115,7 @@ export function Course({ lessons, done, onOpen }: CourseProps) {
               <ArrowRightIcon size={20} className="ml-2" />
             </span>
             <span className="text-meta font-semibold text-ground/70">Lesson {nextNumber}</span>
+            {isLessonLocked(plus, next, done) && <PlusLock className="text-ground/70" />}
           </span>
         </button>
       ) : (
@@ -182,6 +187,7 @@ export function Course({ lessons, done, onOpen }: CourseProps) {
                           Next
                         </span>
                       )}
+                      {isLessonLocked(plus, lesson, done) && <PlusLock />}
                     </button>
                   </li>
                 );

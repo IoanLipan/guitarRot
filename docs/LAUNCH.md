@@ -84,8 +84,4 @@ Everything is in [`IOS.md` > Manual steps](IOS.md#manual-steps-only-a-person-can
 
 - [ ] Answer reports within 24 to 48 hours ([`ACCOUNTS.md` > Moderation](ACCOUNTS.md)) and data requests within a month ([`GDPR.md`](GDPR.md)).
 - [ ] Watch the budget alerts and Firestore usage for the first weeks.
-- [ ] The paywall, when it comes, needs:
-  - new terms ("free" is written in them);
-  - a privacy update (payments);
-  - store forms (in-app purchases);
-  - a fresh look at [`GDPR.md`](GDPR.md).
+- [ ] The paywall is built and switched off. To set it up: [`PAYWALL.md`](PAYWALL.md).

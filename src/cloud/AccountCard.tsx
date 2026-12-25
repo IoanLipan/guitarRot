@@ -1,5 +1,7 @@
 import { useState, type CSSProperties } from 'react';
+import { Capacitor } from '@capacitor/core';
 import { ConfirmDialog } from '@/game/ConfirmDialog';
+import { usePlus } from '@/plus/PlusProvider';
 import { MailIcon } from '@/ui/icons';
 import { useAccount } from './AccountProvider';
 import { useOpenAccountSheet } from './AccountSheetContext';
@@ -70,6 +72,18 @@ function ProviderMark({ providers }: { providers: string[] }) {
 
 type Busy = 'sign-out' | 'delete' | null;
 
+/** Deleting the account leaves a store subscription running, so the dialog says where to stop it. */
+function storeNote(): string {
+  const platform = Capacitor.getPlatform();
+  const where =
+    platform === 'ios'
+      ? 'in your App Store settings'
+      : platform === 'android'
+        ? 'in your Google Play settings'
+        : 'in the App Store or Google Play, wherever you bought it';
+  return ` It does not cancel a Plus subscription: cancel that ${where}.`;
+}
+
 /**
  * The Account card of the You tab. Where accounts do not exist (a build
  * without a Firebase config) it renders nothing at all. Signed out it offers
@@ -80,6 +94,7 @@ type Busy = 'sign-out' | 'delete' | null;
  */
 export function AccountCard({ delay = '0ms' }: { delay?: string }) {
   const account = useAccount();
+  const plus = usePlus();
   const profile = useProfile();
   const sync = useSync();
   const openSheet = useOpenAccountSheet();
@@ -225,7 +240,10 @@ export function AccountCard({ delay = '0ms' }: { delay?: string }) {
         {confirmingDelete && (
           <ConfirmDialog
             title={DELETE_TITLE}
-            body={user.providers.includes(APPLE_PROVIDER) ? DELETE_BODY + DELETE_APPLE_NOTE : DELETE_BODY}
+            body={
+              (user.providers.includes(APPLE_PROVIDER) ? DELETE_BODY + DELETE_APPLE_NOTE : DELETE_BODY) +
+              (plus.status === 'plus' ? storeNote() : '')
+            }
             keepLabel="Keep my account"
             confirmLabel="Delete account"
             onKeep={() => setConfirmingDelete(false)}

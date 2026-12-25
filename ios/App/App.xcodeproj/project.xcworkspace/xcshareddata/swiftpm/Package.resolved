@@ -1,5 +1,5 @@
 {
-  "originHash" : "83b8eb670c5d6c66f186c540fa7f2e1641a41da87ba7d65dc3a1e4c09a847f92",
+  "originHash" : "6c6cb11a3711deaf5d78c638a00d2aa361877f76e31ccd2b7f0703c60128ce8c",
   "pins" : [
     {
       "identity" : "abseil-cpp-binary",
@@ -152,6 +152,24 @@
       "state" : {
         "revision" : "f4a19a3c313dc2616c70bb49d29a799fb16be837",
         "version" : "2.4.1"
+      }
+    },
+    {
+      "identity" : "purchases-hybrid-common",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/RevenueCat/purchases-hybrid-common.git",
+      "state" : {
+        "revision" : "d769d5a53804cdc4a401fd6042bb951dd3c5b8fa",
+        "version" : "22.2.1"
+      }
+    },
+    {
+      "identity" : "purchases-ios-spm",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/RevenueCat/purchases-ios-spm",
+      "state" : {
+        "revision" : "f745267fbb8bc105f55f78585bcfd9d288b29c83",
+        "version" : "5.114.0"
       }
     }
   ],

@@ -306,6 +306,9 @@ functionality**; none used for tracking):
 | Identifiers > **User ID** | the Firebase uid, and the username (public: the leaderboard) |
 | User content > **Gameplay content** | the synced progress (lessons, points, streaks, quiz bests, settings) and the leaderboard entry |
 
+Once guitarRot Plus is on sale ([`PAYWALL.md`](PAYWALL.md)), add **Purchases > Purchase history**: linked, App
+functionality, not tracking (RevenueCat, by user id).
+
 **Data not linked to the user** (only for somebody who answered yes to "Share anonymous
 usage"; purpose **Analytics**; none used for tracking): it is tied to a random id on the
 device, never to the account (no `user_id` is ever sent):
@@ -316,7 +319,7 @@ device, never to the account (no `user_id` is ever sent):
 | Identifiers > **Device ID** | Firebase's random app-instance id (no advertising id, and the vendor id is switched off) |
 | Location > **Coarse location** | Google Analytics works out country and city from the connection |
 
-**Not collected:** diagnostics and crash data, purchases, financial info, health, contacts,
+**Not collected:** diagnostics and crash data, financial info, health, contacts,
 browsing and search history, sensitive info, **audio data** (the microphone is analysed on
 the device and never recorded or sent, which Apple does not count as collection), photos (a
 Google profile picture is only a link shown in the app; if you want to be stricter than the

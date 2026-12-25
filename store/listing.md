@@ -50,6 +50,9 @@ folder; screenshots in `screenshots/`.
 > YOUR PROGRESS, ON EVERY PHONE
 > Optional account with Google, Apple or a username and email: your progress follows you to a new phone. Everything works without one.
 >
+> FREE, WITH AN OPTIONAL UPGRADE
+> The first two units of each course, the easy songs, the tuner, the feed and the easy and medium quizzes are free. guitarRot Plus unlocks every lesson, song, tone and the hard quiz: yearly with a 7-day free trial, monthly, or one payment for good. Subscriptions renew until you cancel in your store settings.
+>
 > No ads. Works offline.
 
 ## Graphics
@@ -84,7 +87,7 @@ folder; screenshots in `screenshots/`.
 | Privacy policy | https://guitar-rot.com/privacy.html |
 | Ads | No, the app does not contain ads |
 | App access | All functionality is available without special access |
-| Content rating (IARC) | Category: Reference, News, or Educational → No to violence, sexuality, language, drugs, gambling. **Yes to "Can users interact or exchange content?"**: usernames and leaderboard names are public (filtered, reportable, hideable; see Moderation in `docs/ACCOUNTS.md`). No chat, no location sharing, no purchases yet → expect *Everyone / PEGI 3* with "Users interact" |
+| Content rating (IARC) | Category: Reference, News, or Educational → No to violence, sexuality, language, drugs, gambling. **Yes to "Can users interact or exchange content?"**: usernames and leaderboard names are public (filtered, reportable, hideable; see Moderation in `docs/ACCOUNTS.md`). No chat, no location sharing, digital purchases: **Yes** once Plus is on sale → expect *Everyone / PEGI 3* with "Users interact" |
 | Target audience | 13 and over (keeps the app out of the Families programme's extra requirements; nothing in the app is unsuitable for younger users) |
 | News app | No |
 | Government app | No |

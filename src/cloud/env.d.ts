@@ -13,4 +13,9 @@ interface ImportMetaEnv {
   readonly VITE_FIREBASE_EMULATORS?: string;
   /** "1" shows "Continue with Apple" (once Apple sign-in is set up in Firebase: docs/ACCOUNTS.md). */
   readonly VITE_AUTH_APPLE?: string;
+  /** "1" switches on guitarRot Plus (src/plus/); "demo" is a pretend store, in development only. */
+  readonly VITE_PAYWALL?: string;
+  /** RevenueCat's public keys; without the platform's one a phone build locks nothing. */
+  readonly VITE_REVENUECAT_IOS_KEY?: string;
+  readonly VITE_REVENUECAT_ANDROID_KEY?: string;
 }

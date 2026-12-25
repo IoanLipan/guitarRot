@@ -36,11 +36,16 @@ import { useUsageTracking } from './useUsageTracking';
 import { useWakeAudio } from './useWakeAudio';
 import { GearIcon } from '@/ui/icons';
 import { useViewTransition } from '@/ui/motion';
+import { isLessonLocked, isSongLocked } from '@/plus/gate';
+import { usePlus } from '@/plus/PlusProvider';
 import { AndroidAppBanner } from './AndroidAppBanner';
 
 // The account sheet is its own chunk, fetched only in a build that has accounts (it is never rendered, so never
 // requested, where they are off): that build's first download stays what it was.
 const AccountSheet = lazy(() => import('@/cloud/AccountSheet').then((module) => ({ default: module.AccountSheet })));
+
+// Likewise the paywall: asked for only in a build that has one.
+const PaywallSheet = lazy(() => import('@/plus/PaywallSheet'));
 
 export function AppShell() {
   const { ready, engine, loading, failed, start } = useAudioEngine();
@@ -70,6 +75,7 @@ export function AppShell() {
   // Transition where the browser has them (the tab unmounts, so the old
   // picture has to be a snapshot) and with no animation where it does not.
   const paneRef = useRef<HTMLDivElement>(null);
+  const plus = usePlus();
   const transition = useViewTransition();
   function changeTab(next: TabId) {
     if (next === tab) return;
@@ -164,6 +170,33 @@ export function AppShell() {
   // suspended. See useWakeAudio.
   useWakeAudio(engine !== null);
 
+  // guitarRot Plus, gated here so that every way into a lesson or a song passes it (the lists, "next lesson",
+  // the start screen's continue, a shared link). A locked one is never drawn: the list stays, with the paywall over it.
+  const lesson = courseFor(instrumentId).find((candidate) => candidate.id === learnPlace.lessonId);
+  const song = openSongId === null ? undefined : getSong(openSongId);
+  const lessonLocked =
+    progress.loaded && lesson !== undefined && isLessonLocked(plus.status, lesson, progress.state.lessonsDone);
+  const songLocked =
+    progress.loaded &&
+    song !== undefined &&
+    songPlayableOn(song, instrumentId) &&
+    isSongLocked(plus.status, song, progress.state.songsPlayed);
+  const shownPlace = lessonLocked ? placeWithoutLesson(learnPlace) : learnPlace;
+  const shownSongId = songLocked ? null : openSongId;
+  const openPaywall = plus.openPaywall;
+  useEffect(() => {
+    if (!ready) return;
+    if (lessonLocked) {
+      setLearnPlace(placeWithoutLesson);
+      if (tab === 'learn') openPaywall('lesson');
+    }
+    if (songLocked) {
+      setOpenSongId(null);
+      if (tab === 'songs') openPaywall('song');
+    }
+  }, [ready, lessonLocked, songLocked, tab, openPaywall]);
+  const paywallOpen = plus.paywallSource !== null;
+
   useBackButton(() => {
     if (!ready) {
       // The sheet over the start screen goes first; with nothing open Back leaves the app.
@@ -173,6 +206,7 @@ export function AppShell() {
     }
     switch (
       backAction({
+        paywallOpen,
         settingsOpen,
         tab,
         lessonOpen: learnPlace.lessonId !== null,
@@ -182,6 +216,9 @@ export function AppShell() {
         quizLayer,
       })
     ) {
+      case 'close-paywall':
+        plus.closePaywall();
+        break;
       case 'close-settings':
         setSettingsOpen(false);
         break;
@@ -214,8 +251,8 @@ export function AppShell() {
     active: ready && engine !== null,
     tab,
     settingsOpen,
-    learnPlace,
-    openSongId,
+    learnPlace: shownPlace,
+    openSongId: shownSongId,
     instrumentId,
     progress,
   });
@@ -233,6 +270,7 @@ export function AppShell() {
     !settingsOpen &&
     openPickId === null &&
     accountIntent === null &&
+    !paywallOpen &&
     !(analyticsAvailable() && consent === 'unset');
   useSaveNudge({
     subscribeAwards: progress.subscribeAwards,
@@ -243,7 +281,7 @@ export function AppShell() {
 
   const plan = planStart(progress.loaded, progress.state.lessonsDone, courseFor(instrumentId));
   // A lesson has its own close button and its own Next bar, and needs every pixel of height: no tab bar, no gear.
-  const inLesson = tab === 'learn' && learnPlace.lessonId !== null;
+  const inLesson = tab === 'learn' && shownPlace.lessonId !== null;
 
   /**
    * The start screen's two buttons. Where to land is decided now, while the
@@ -323,8 +361,9 @@ export function AppShell() {
             {tab === 'songs' && (
               <Songs
                 engine={engine}
-                openSongId={openSongId}
+                openSongId={shownSongId}
                 onOpenSongChange={setOpenSongId}
+                songsPlayed={progress.state.songsPlayed}
                 onSongPlayed={(songId) => {
                   track('song_play', { song_id: songId, instrument: instrumentId });
                   progress.record({ type: 'song-played', songId });
@@ -335,7 +374,7 @@ export function AppShell() {
               <Learn
                 engine={engine}
                 progress={progress}
-                place={learnPlace}
+                place={shownPlace}
                 onPlaceChange={setLearnPlace}
                 onTunedAll={() => progress.record({ type: 'tuned-all' })}
                 onOpenYou={() => changeTab('you')}
@@ -357,7 +396,7 @@ export function AppShell() {
           {/* The switch rides the gear's row. The gear is 16px from the edge. On the Feed the share icon
               takes the next slot (68px) and the switch the one after (120px); on the Songs list it is the
               next slot. Learn sets it beside its section tabs, and an open song has a Share pill there instead. */}
-          {(tab === 'feed' || (tab === 'songs' && openSongId === null)) && (
+          {(tab === 'feed' || (tab === 'songs' && shownSongId === null)) && (
             <InstrumentSwitch
               instrument={instrumentId}
               onSwitch={switchInstrument}
@@ -392,7 +431,8 @@ export function AppShell() {
             !inLesson &&
             !settingsOpen &&
             quizLayer !== 'run' &&
-            accountIntent === null
+            accountIntent === null &&
+            !paywallOpen
           }
         />
 
@@ -404,6 +444,7 @@ export function AppShell() {
         <SettingsSheet
           open={settingsOpen}
           onClose={() => setSettingsOpen(false)}
+          covered={paywallOpen}
           engine={engine}
           progress={progress}
           onInstrumentChange={switchInstrument}
@@ -414,6 +455,18 @@ export function AppShell() {
             else changeTab('you');
           }}
         />
+
+        {plus.status !== 'off' && (
+          <Suspense fallback={null}>
+            <PaywallSheet
+              onSignIn={() => {
+                plus.closePaywall();
+                setSettingsOpen(false);
+                setAccountIntent('sign-up');
+              }}
+            />
+          </Suspense>
+        )}
       </div>
     </InstrumentProvider>
     </OpenAccountSheetProvider>

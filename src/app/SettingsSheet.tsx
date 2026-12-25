@@ -8,6 +8,10 @@ import { useAccount } from '@/cloud/AccountProvider';
 import { UsageSetting } from '@/cloud/UsageSetting';
 import { ALL_SONGS, getChord } from '@/content';
 import { useFocusTrap } from '@/game/useFocusTrap';
+import { isToneLocked } from '@/plus/gate';
+import { PlusLock } from '@/plus/PlusLock';
+import { usePlus } from '@/plus/PlusProvider';
+import { SettingsPlus } from '@/plus/SettingsPlus';
 import { withInstrument } from '@/progress';
 import {
   INSTRUMENTS,
@@ -53,6 +57,7 @@ export function SettingsSheet({
   progress,
   onInstrumentChange,
   onOpenAccount,
+  covered = false,
 }: {
   open: boolean;
   onClose: () => void;
@@ -68,8 +73,11 @@ export function SettingsSheet({
    * calls it is shown only when the build has accounts.
    */
   onOpenAccount?: () => void;
+  /** Another sheet (the paywall) lies over this one: the keyboard is that one's. */
+  covered?: boolean;
 }) {
   const account = useAccount();
+  const plus = usePlus();
   const activeInstrument = getInstrument(progress.state.settings.instrument);
   // Only the tones of the instrument being played are offered: a ukulele voicing is not a guitar tone.
   const tones = toneProfilesFor(activeInstrument.id);
@@ -83,7 +91,7 @@ export function SettingsSheet({
   const toneHeadId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
   const doneRef = useRef<HTMLButtonElement>(null);
-  useFocusTrap(rootRef, open);
+  useFocusTrap(rootRef, open && !covered);
 
   // The sheet slides up when opened and down when closed, so closing has to
   // keep it on screen a moment: `mounted` stays true until the slide is done.
@@ -98,13 +106,13 @@ export function SettingsSheet({
   }, [closing]);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open || covered) return;
     const onKey = (event: globalThis.KeyboardEvent) => {
       if (event.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [open, onClose]);
+  }, [open, covered, onClose]);
 
   // A modal takes the screen: while it is open the app behind it can be neither
   // tabbed to nor read out (`inert`), the cursor starts on Done, and on the way
@@ -130,7 +138,13 @@ export function SettingsSheet({
     };
   }, [open]);
 
+  const isLocked = (toneId: string) => isToneLocked(plus.status, toneId, activeInstrument.id, activeToneId);
+
   function handlePick(toneId: string) {
+    if (isLocked(toneId)) {
+      plus.openPaywall('tone');
+      return;
+    }
     progress.updateSettings({ toneId });
     const profile = getToneProfile(toneId);
     engine.setTone(profile);
@@ -245,6 +259,8 @@ export function SettingsSheet({
           </section>
         )}
 
+        <SettingsPlus />
+
         <section className="px-6 pt-2">
           <h3 id={instrumentHeadId} className="label">
             Instrument
@@ -311,12 +327,16 @@ export function SettingsSheet({
             aria-labelledby={toneHeadId}
             onKeyDown={arrowKeys(
               tones.map((profile) => profile.id),
-              handlePick,
+              // Arrowing onto a locked tone only moves the cursor; Enter or a tap opens the paywall.
+              (id) => {
+                if (!isLocked(id)) handlePick(id);
+              },
             )}
             className="mt-4 flex flex-col gap-3"
           >
             {tones.map((profile) => {
               const isActive = profile.id === activeToneId;
+              const locked = isLocked(profile.id);
               return (
                 <button
                   key={profile.id}
@@ -335,15 +355,19 @@ export function SettingsSheet({
                     <span className="block text-meta leading-snug text-ink-dim">{profile.blurb}</span>
                   </span>
                   {/* The mark of the chosen one is a check; the others are an empty ring, so the group reads as a choice. */}
-                  <span
-                    aria-hidden="true"
-                    data-testid={isActive ? 'tone-check' : undefined}
-                    className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${
-                      isActive ? 'bg-accent text-ground' : 'ring-2 ring-ink-faint/60 ring-inset'
-                    }`}
-                  >
-                    {isActive && <CheckIcon size={16} strokeWidth={3} />}
-                  </span>
+                  {locked ? (
+                    <PlusLock />
+                  ) : (
+                    <span
+                      aria-hidden="true"
+                      data-testid={isActive ? 'tone-check' : undefined}
+                      className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${
+                        isActive ? 'bg-accent text-ground' : 'ring-2 ring-ink-faint/60 ring-inset'
+                      }`}
+                    >
+                      {isActive && <CheckIcon size={16} strokeWidth={3} />}
+                    </span>
+                  )}
                 </button>
               );
             })}
