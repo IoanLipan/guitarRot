@@ -8,7 +8,7 @@ import type { Plan, PlusStore } from './store';
 const PLANS: Plan[] = [
   { id: 'annual', priceString: '€29.99', price: 29.99, currency: 'EUR', trial: { count: 7, unit: 'day' } },
   { id: 'monthly', priceString: '€4.99', price: 4.99, currency: 'EUR', trial: null },
-  { id: 'lifetime', priceString: '€69.99', price: 69.99, currency: 'EUR', trial: null },
+  { id: 'lifetime', priceString: '€49.99', price: 49.99, currency: 'EUR', trial: null },
 ];
 
 export function createDemoStore(): PlusStore {
