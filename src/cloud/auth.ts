@@ -360,7 +360,7 @@ export async function signOut(): Promise<void> {
   }
 }
 
-/** The store entitlements RevenueCat's Firebase extension writes on the account's ID token (src/plus/webStore). */
+/** The store entitlements RevenueCat's Firebase function writes on the account's ID token (src/plus/webStore). */
 export async function readEntitlements(forceRefresh: boolean): Promise<string[]> {
   const { auth } = await load();
   const claim = (await auth.currentUser?.getIdTokenResult(forceRefresh))?.claims.revenueCatEntitlements;

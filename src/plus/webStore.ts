@@ -1,5 +1,5 @@
 /**
- * Plus on the web: nothing is sold here. RevenueCat's Firebase extension writes
+ * Plus on the web: nothing is sold here. RevenueCat's Firebase function writes
  * what somebody bought in the app onto their account's ID token, and this reads it.
  */
 
