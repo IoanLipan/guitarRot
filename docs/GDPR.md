@@ -36,6 +36,7 @@ guitar.rot@proton.me.
 | Leaderboard | display name, points, week points, user id | players who join | public weekly and all-time board | contract, 6(1)(b) (joining is the player's choice) | Firestore `eur3` | until they leave or delete the account |
 | Sign-in security logs | IP address, device details | account holders | abuse prevention | legitimate interest, 6(1)(f) | Firebase Auth (US) | a few weeks (Google) |
 | Usage statistics | screens, events, coarse level, device and app info, approximate location, random app-instance id | people who said yes | improve the app | consent, 6(1)(a), plus ePrivacy consent for the device id | Google Analytics (may be US) | 14 months (GA retention setting) |
+| Purchases of guitarRot Plus | product, dates, status, store transaction id, country, app and device details, user id or a random id | people who buy Plus | give them what they bought; accounting | contract, 6(1)(b); legal obligation, 6(1)(c) | RevenueCat (US) | while active, then as tax and accounting law asks |
 | Name reports | reporter's email, reported name and id | reporters, reported players | keep the board safe | legitimate interest, 6(1)(f) | Proton mailbox (CH) | until handled, at most 6 months |
 | Emails and requests | whatever the person writes | anyone who writes | answer them | legitimate interest, 6(1)(f); legal obligation for rights requests, 6(1)(c) | Proton mailbox (CH) | as long as needed, at most 12 months |
 | Web server logs | IP address, time, page, user agent | website visitors | run and secure the site | legitimate interest, 6(1)(f) | Vercel | Vercel's log retention |
@@ -53,6 +54,7 @@ Technical and organisational measures:
 | Google (Firebase Authentication, Cloud Firestore) | accounts, sync, leaderboard | Firebase Data Processing and Security Terms, part of the Firebase terms accepted when the project was created | EU-U.S. Data Privacy Framework (Google LLC is certified) + SCCs |
 | Google Analytics | usage statistics | Google Ads Data Processing Terms, accepted in GA Admin > Account details (done 2026-11-03) | DPF + SCCs |
 | Vercel | website hosting | Vercel DPA (vercel.com/legal/dpa) | DPF + SCCs |
+| RevenueCat | checking Plus purchases with the stores (only once Plus is on sale) | RevenueCat DPA (revenuecat.com/dpa) | SCCs |
 | Proton AG | the company inbox | Proton's DPA (proton.me/legal/dpa) | Switzerland has an EU adequacy decision |
 
 Apple and Google are **independent controllers** for "Sign in with Apple/Google" and

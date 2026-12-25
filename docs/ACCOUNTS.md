@@ -791,6 +791,7 @@ either. Say so if the form asks.)
 | App activity > **App interactions** | yes | yes, **users can choose** (the consent question) | Analytics | screens, features, durations; progress (lessons, points) is account data, same category |
 | Device or other IDs | yes | yes, users can choose | Analytics | the Firebase app-instance id (random, not the account) |
 | Location > **Approximate location** | yes | yes, users can choose | Analytics | Google Analytics works out country and city from the connection; declare it to be safe |
+| Financial info > **Purchase history** | yes, once Plus is on sale | yes (only if they buy) | App functionality | RevenueCat, our service provider; see [`PAYWALL.md`](PAYWALL.md) |
 | App info and performance | **no** | | | no crash logs or diagnostics are collected |
 | Photos and videos, Audio, Files, Contacts, Messages, Financial, Health | **no** | | | the microphone is analysed on the device and never recorded or sent; a Google profile picture is only a link shown in the app |
 
