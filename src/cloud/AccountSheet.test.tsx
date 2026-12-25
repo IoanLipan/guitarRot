@@ -279,8 +279,8 @@ describe('create account', () => {
 });
 
 describe('the terms line', () => {
-  const TERMS = 'https://guitar-rot.vercel.app/terms.html';
-  const PRIVACY = 'https://guitar-rot.vercel.app/privacy.html';
+  const TERMS = 'https://guitar-rot.com/terms.html';
+  const PRIVACY = 'https://guitar-rot.com/privacy.html';
 
   it('says what making an account means, with the Terms and the Privacy policy linked', () => {
     setup();

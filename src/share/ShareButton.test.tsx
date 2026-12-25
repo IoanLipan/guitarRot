@@ -17,7 +17,7 @@ vi.mock('@/app/haptics', () => ({ tapHaptic: vi.fn() }));
 const { ShareButton } = await import('./ShareButton');
 
 const target = { kind: 'riff', id: 'blues-shuffle-e' } as const;
-const EXPECTED_URL = 'https://guitar-rot.vercel.app/?p=riff:blues-shuffle-e';
+const EXPECTED_URL = 'https://guitar-rot.com/?p=riff:blues-shuffle-e';
 
 beforeEach(() => {
   isNative.mockReturnValue(false);

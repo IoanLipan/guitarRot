@@ -346,7 +346,7 @@ user-generated-content policy want four things; this is where each one lives.
 
 Apple also looks for terms that say there is no tolerance for objectionable names or abusive
 users, accepted when somebody makes an account: `public/terms.html`
-(`https://guitar-rot.vercel.app/terms.html`), linked under **Create account** in the sign-up sheet
+(`https://guitar-rot.com/terms.html`), linked under **Create account** in the sign-up sheet
 and the one-time offer ("By creating an account you agree to the Terms and the Privacy policy") and
 under Settings > About > **Terms of use**.
 
@@ -637,7 +637,7 @@ The real project has the alias `prod` in `.firebaserc`, so `firebase deploy --on
 - [ ] Optional: **Apple** (needs a paid Apple Developer account; follow
       [Apple sign-in](#apple-sign-in-optional), then build with `VITE_AUTH_APPLE=1`).
 - [ ] Settings > **Authorized domains**: `localhost` is there by default; add
-      `guitar-rot.vercel.app` and any custom domain. Preview deployments
+      `guitar-rot.com`, `www.guitar-rot.com` and `guitar-rot.vercel.app`. Preview deployments
       (`*.vercel.app` hashes) are not wildcard-matched: add the ones you want
       to sign in from, or test sign-in on production only.
 - [ ] Templates: set the sender name (`guitarRot`) and **Reply to**
@@ -713,7 +713,7 @@ The real project has the alias `prod` in `.firebaserc`, so `firebase deploy --on
       deletion (Settings > Account > Delete account) **and** a web link where
       someone can request deletion without the app (the policy offers an email
       to `guitar.rot@proton.me`, answered within 30 days). Enter
-      `https://guitar-rot.vercel.app/privacy.html#delete-your-data` in
+      `https://guitar-rot.com/privacy.html#delete-your-data` in
       Policy > App content > Data safety > **Account deletion URL**.
 - [ ] Policy > App content > **Privacy policy**: unchanged URL, now describes
       accounts and analytics (`public/privacy.html`; it ships with the site).

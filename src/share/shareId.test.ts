@@ -9,7 +9,7 @@ describe('share ids', () => {
 
   it('keeps the colon unescaped so a link stays readable', () => {
     expect(shareUrl({ kind: 'song', id: 'tom-dooley' })).toBe(
-      'https://guitar-rot.vercel.app/?p=song:tom-dooley',
+      'https://guitar-rot.com/?p=song:tom-dooley',
     );
   });
 

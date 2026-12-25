@@ -15,8 +15,8 @@ folder; screenshots in `screenshots/`.
 | Tags | Music, Education |
 | Developer account | Underdog Labs S.R.L. (the organisation account that publishes CeFacem) |
 | Contact email | `guitar.rot@proton.me` (shown publicly on the listing) |
-| Website | https://guitar-rot.vercel.app |
-| Privacy policy URL | https://guitar-rot.vercel.app/privacy.html |
+| Website | https://guitar-rot.com |
+| Privacy policy URL | https://guitar-rot.com/privacy.html |
 
 **Short description (≤80):**
 
@@ -81,7 +81,7 @@ folder; screenshots in `screenshots/`.
 
 | Section | Answer |
 |---|---|
-| Privacy policy | https://guitar-rot.vercel.app/privacy.html |
+| Privacy policy | https://guitar-rot.com/privacy.html |
 | Ads | No, the app does not contain ads |
 | App access | All functionality is available without special access |
 | Content rating (IARC) | Category: Reference, News, or Educational → No to violence, sexuality, language, drugs, gambling. **Yes to "Can users interact or exchange content?"**: usernames and leaderboard names are public (filtered, reportable, hideable; see Moderation in `docs/ACCOUNTS.md`). No chat, no location sharing, no purchases yet → expect *Everyone / PEGI 3* with "Users interact" |

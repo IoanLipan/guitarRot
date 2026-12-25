@@ -78,10 +78,10 @@ someone's song.
 Every feed card and song has a stable, content-addressed link:
 
 ```
-https://guitar-rot.vercel.app/?p=riff:blues-shuffle-e
-https://guitar-rot.vercel.app/?p=song:house-of-the-rising-sun
-https://guitar-rot.vercel.app/?p=chord:Am-open
-https://guitar-rot.vercel.app/?p=quiz:note-s0f3
+https://guitar-rot.com/?p=riff:blues-shuffle-e
+https://guitar-rot.com/?p=song:house-of-the-rising-sun
+https://guitar-rot.com/?p=chord:Am-open
+https://guitar-rot.com/?p=quiz:note-s0f3
 ```
 
 The id addresses *content*, never a position in the feed, so a link keeps

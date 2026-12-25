@@ -15,8 +15,8 @@ vi.mock('@capacitor/core', async (importOriginal) => {
 
 const { SettingsSheet } = await import('./SettingsSheet');
 
-const PRIVACY_URL = 'https://guitar-rot.vercel.app/privacy.html';
-const TERMS_URL = 'https://guitar-rot.vercel.app/terms.html';
+const PRIVACY_URL = 'https://guitar-rot.com/privacy.html';
+const TERMS_URL = 'https://guitar-rot.com/terms.html';
 const APK_URL = 'https://github.com/IoanLipan/guitarRot/releases/latest/download/guitarRot.apk';
 
 function fakeEngine(): AudioEngine {

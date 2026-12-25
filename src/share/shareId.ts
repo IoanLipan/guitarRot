@@ -3,7 +3,7 @@
  * and dev runs from a random port, neither of which anybody else can open,
  * so share URLs are always built against the deployed site.
  */
-export const PUBLIC_ORIGIN = 'https://guitar-rot.vercel.app';
+export const PUBLIC_ORIGIN = 'https://guitar-rot.com';
 
 /** Query parameter carrying the shared card. */
 export const SHARE_PARAM = 'p';

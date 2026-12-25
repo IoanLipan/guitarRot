@@ -240,8 +240,8 @@ Do them in this order. Nothing here can be done from the repo.
       `com.guitarrot.app`; **SKU** `guitarrot-ios` (never shown; cannot change); user access Full.
 - [ ] App Information: **Category Education** (secondary Music if you want one); content rights:
       the app does not use third-party content (all music and tab are original, see the content
-      policy in the README); privacy policy URL `https://guitar-rot.vercel.app/privacy.html`;
-      support URL `https://guitar-rot.vercel.app`; contact `guitar.rot@proton.me`.
+      policy in the README); privacy policy URL `https://guitar-rot.com/privacy.html`;
+      support URL `https://guitar-rot.com`; contact `guitar.rot@proton.me`.
 - [ ] Pricing and availability: free, all countries you want (the policy and terms are written for
       the EU and Romania, so check the regions you pick).
 - [ ] App Privacy: the [labels below](#app-privacy-nutrition-labels), then **Publish**.

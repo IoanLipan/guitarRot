@@ -15,7 +15,7 @@ Publisher: **Underdog Labs S.R.L.** Contact: **guitar.rot@proton.me**. Firebase 
   - debug and upload SHA fingerprints;
   - Firestore `eur3` with rules and indexes deployed;
   - Email/Password and Google sign-in;
-  - authorized domain `guitar-rot.vercel.app`.
+  - authorized domain `guitar-rot.vercel.app` (`guitar-rot.com` and `www.guitar-rot.com` still to add).
 - **Google Analytics:** 14-month retention, Google signals off, Data Processing Amendment accepted.
 - **Code:**
   - iOS app;
@@ -62,7 +62,7 @@ Publisher: **Underdog Labs S.R.L.** Contact: **guitar.rot@proton.me**. Firebase 
 - [ ] Test and release > App signing: copy the **app signing key** SHA-1 and SHA-256. Claude adds them to Firebase and commits a fresh `google-services.json`. Without them, Google sign-in fails in the Play build.
 - [ ] App content:
   - **Data safety** from [`ACCOUNTS.md` > Data safety answers](ACCOUNTS.md#play-console-data-safety-answers);
-  - **Account deletion URL** `https://guitar-rot.vercel.app/privacy.html#delete-your-data`;
+  - **Account deletion URL** `https://guitar-rot.com/privacy.html#delete-your-data`;
   - **Privacy policy** URL;
   - **Advertising ID: No**;
   - **Content rating** with "Users interact: Yes" ([`store/listing.md`](../store/listing.md));

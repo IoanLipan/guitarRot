@@ -293,7 +293,7 @@ describe('Songs', () => {
 
     await userEvent.click(screen.getByTestId('share-button'));
 
-    expect(writeText).toHaveBeenCalledWith('https://guitar-rot.vercel.app/?p=song:tom-dooley');
+    expect(writeText).toHaveBeenCalledWith('https://guitar-rot.com/?p=song:tom-dooley');
     vi.unstubAllGlobals();
   });
 
