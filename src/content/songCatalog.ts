@@ -1,8 +1,9 @@
 import type { Riff, TabEvent } from './types';
 import type { InstrumentId } from '@/music';
-import { MOVIES_TAG, songPlayableOn, type Song, type SongSection } from './songs';
+import { MOVIES_TAG, songPlayableOn, type Genre, type Song, type SongSection } from './songs';
 import { melodyRiff } from './melody';
 import { HARD_SONGS } from './hardSongs';
+import { ITALIAN_SONGS } from './italianSongs';
 import { MOVIE_SONGS } from './movieSongs';
 import { UKULELE_CHART_SONGS, ukuleleEditions } from './ukuleleSongs';
 
@@ -126,6 +127,7 @@ type MelodySongSpec = {
   title: string;
   artist: string;
   style: string;
+  genre: Genre;
   bpm: number;
   attribution: string;
   tags: readonly string[];
@@ -161,6 +163,7 @@ const odeToJoy = melodySong({
   title: 'Ode to Joy',
   artist: 'Ludwig van Beethoven',
   style: 'Classical',
+  genre: 'classical',
   bpm: 100,
   attribution: 'Ludwig van Beethoven, Symphony No. 9, fourth movement (1824); in the public domain.',
   tags: [...MELODY_TAGS, 'classical', 'stepwise', MOVIES_TAG, 'film'],
@@ -178,6 +181,7 @@ const twinkleTwinkle = melodySong({
   title: 'Twinkle, Twinkle, Little Star',
   artist: 'Traditional',
   style: 'Nursery rhyme',
+  genre: 'kids',
   bpm: 100,
   attribution:
     'French melody "Ah! vous dirai-je, maman", published in 1761; in the public domain.',
@@ -195,6 +199,7 @@ const frereJacques = melodySong({
   title: 'Frère Jacques',
   artist: 'Traditional',
   style: 'Nursery rhyme',
+  genre: 'kids',
   bpm: 100,
   attribution: TRAD('French round'),
   tags: [...MELODY_TAGS, 'round', 'frere-jacques', 'french'],
@@ -211,6 +216,7 @@ const maryHadALittleLamb = melodySong({
   title: 'Mary Had a Little Lamb',
   artist: 'Traditional',
   style: 'Nursery rhyme',
+  genre: 'kids',
   bpm: 100,
   attribution: TRAD('American nursery song, first published in the 1830s'),
   tags: [...MELODY_TAGS, 'nursery-rhyme', 'repeated-notes'],
@@ -226,6 +232,7 @@ const jingleBells = melodySong({
   title: 'Jingle Bells',
   artist: 'James Lord Pierpont',
   style: 'Carol',
+  genre: 'kids',
   bpm: 110,
   attribution: 'James Lord Pierpont, "One Horse Open Sleigh" (1857), the chorus; in the public domain.',
   tags: [...MELODY_TAGS, 'christmas', 'dotted-rhythm'],
@@ -243,6 +250,7 @@ const auClairDeLaLune = melodySong({
   title: 'Au Clair de la Lune',
   artist: 'Traditional',
   style: 'French song',
+  genre: 'pop',
   bpm: 90,
   attribution: TRAD('French song'),
   tags: [...MELODY_TAGS, 'french', 'lullaby'],
@@ -267,6 +275,7 @@ export const SONGS: readonly Song[] = [
     artist: 'guitarRot',
     difficulty: 'hard',
     style: 'Thrash metal',
+    genre: 'rock',
     key: 'E',
     bpm: 160,
     source: 'original',
@@ -280,6 +289,7 @@ export const SONGS: readonly Song[] = [
     artist: 'guitarRot',
     difficulty: 'medium',
     style: 'Hard rock',
+    genre: 'rock',
     key: 'E',
     bpm: 140,
     source: 'original',
@@ -293,6 +303,7 @@ export const SONGS: readonly Song[] = [
     artist: 'guitarRot',
     difficulty: 'hard',
     style: 'Blues rock',
+    genre: 'blues',
     key: 'Em',
     bpm: 92,
     source: 'original',
@@ -306,6 +317,7 @@ export const SONGS: readonly Song[] = [
     artist: 'guitarRot',
     difficulty: 'medium',
     style: 'Post-grunge',
+    genre: 'rock',
     key: 'Em',
     bpm: 76,
     source: 'original',
@@ -328,6 +340,7 @@ export const SONGS: readonly Song[] = [
     artist: 'Traditional',
     difficulty: 'easy',
     style: 'Folk',
+    genre: 'folk',
     key: 'G',
     bpm: 120,
     source: 'public-domain',
@@ -346,6 +359,7 @@ export const SONGS: readonly Song[] = [
     artist: 'Traditional',
     difficulty: 'easy',
     style: 'Folk waltz',
+    genre: 'folk',
     key: 'G',
     bpm: 100,
     source: 'public-domain',
@@ -364,6 +378,7 @@ export const SONGS: readonly Song[] = [
     artist: 'Traditional',
     difficulty: 'easy',
     style: 'Gospel',
+    genre: 'folk',
     key: 'G',
     bpm: 132,
     source: 'public-domain',
@@ -382,6 +397,7 @@ export const SONGS: readonly Song[] = [
     artist: 'Traditional',
     difficulty: 'easy',
     style: 'Bluegrass',
+    genre: 'country',
     key: 'G',
     bpm: 116,
     source: 'public-domain',
@@ -400,6 +416,7 @@ export const SONGS: readonly Song[] = [
     artist: 'Traditional',
     difficulty: 'easy',
     style: 'Hymn',
+    genre: 'folk',
     key: 'G',
     bpm: 84,
     source: 'public-domain',
@@ -418,6 +435,7 @@ export const SONGS: readonly Song[] = [
     artist: 'Stephen Foster',
     difficulty: 'easy',
     style: 'Folk',
+    genre: 'folk',
     key: 'G',
     bpm: 128,
     source: 'public-domain',
@@ -436,6 +454,7 @@ export const SONGS: readonly Song[] = [
     artist: 'Traditional',
     difficulty: 'easy',
     style: 'Parlour ballad',
+    genre: 'pop',
     key: 'G',
     bpm: 88,
     source: 'public-domain',
@@ -454,6 +473,7 @@ export const SONGS: readonly Song[] = [
     artist: 'Traditional',
     difficulty: 'easy',
     style: 'Appalachian',
+    genre: 'folk',
     key: 'A',
     bpm: 96,
     source: 'public-domain',
@@ -472,6 +492,7 @@ export const SONGS: readonly Song[] = [
     artist: 'Traditional',
     difficulty: 'medium',
     style: 'Old-time',
+    genre: 'folk',
     key: 'A',
     bpm: 150,
     source: 'public-domain',
@@ -490,6 +511,7 @@ export const SONGS: readonly Song[] = [
     artist: 'Traditional',
     difficulty: 'medium',
     style: 'Spiritual',
+    genre: 'folk',
     key: 'Am',
     bpm: 72,
     source: 'public-domain',
@@ -508,6 +530,7 @@ export const SONGS: readonly Song[] = [
     artist: 'Traditional',
     difficulty: 'easy',
     style: 'Old-time',
+    genre: 'folk',
     key: 'Dm',
     bpm: 112,
     source: 'public-domain',
@@ -526,6 +549,7 @@ export const SONGS: readonly Song[] = [
     artist: 'Traditional',
     difficulty: 'easy',
     style: 'Sea shanty',
+    genre: 'folk',
     key: 'Dm',
     bpm: 128,
     source: 'public-domain',
@@ -544,6 +568,7 @@ export const SONGS: readonly Song[] = [
     artist: 'Traditional',
     difficulty: 'medium',
     style: 'English folk',
+    genre: 'folk',
     key: 'Am',
     bpm: 96,
     source: 'public-domain',
@@ -566,6 +591,7 @@ export const SONGS: readonly Song[] = [
     artist: 'Traditional',
     difficulty: 'medium',
     style: 'Renaissance',
+    genre: 'classical',
     key: 'Am',
     bpm: 100,
     source: 'public-domain',
@@ -585,20 +611,21 @@ export const SONGS: readonly Song[] = [
     id: 'house-of-the-rising-sun',
     title: 'House of the Rising Sun',
     artist: 'Traditional',
-    difficulty: 'hard',
+    difficulty: 'easy',
     style: 'Folk blues',
+    genre: 'blues',
     key: 'Am',
-    bpm: 76,
+    bpm: 100,
     source: 'public-domain',
     attribution: TRAD('American folk ballad, collected in the 1930s from older sources'),
-    tags: ['6/8', 'arpeggio', 'minor', 'barre-chord'],
-    about: 'The 6/8 arpeggio everybody tries first. The F barre in bar four is why most people stop.',
+    tags: ['waltz', '3/4', 'minor', 'three-chord'],
+    about: 'The old mountain waltz, the way it was sung before the 1960s rock version: three chords, counted in three.',
     chart: {
-      pattern: 'arpeggio',
-      timeSignature: [6, 8],
+      pattern: 'downs',
+      timeSignature: [3, 4],
       sections: [
-        section('Verse', 'Am C D F Am C E -'),
-        section('Turn', 'Am C D F Am E Am -'),
+        section('Verse', 'Am - C - Am - E -'),
+        section('Turn', 'Am - C - E - Am -'),
       ],
     },
   },
@@ -608,6 +635,7 @@ export const SONGS: readonly Song[] = [
     artist: 'Traditional',
     difficulty: 'medium',
     style: 'Jazz blues',
+    genre: 'blues',
     key: 'Am',
     bpm: 88,
     source: 'public-domain',
@@ -626,6 +654,7 @@ export const SONGS: readonly Song[] = [
     artist: 'Traditional',
     difficulty: 'easy',
     style: 'Cowboy waltz',
+    genre: 'country',
     key: 'G',
     bpm: 92,
     source: 'public-domain',
@@ -644,6 +673,7 @@ export const SONGS: readonly Song[] = [
     artist: 'Traditional',
     difficulty: 'easy',
     style: 'Work song',
+    genre: 'folk',
     key: 'G',
     bpm: 124,
     source: 'public-domain',
@@ -662,6 +692,7 @@ export const SONGS: readonly Song[] = [
     artist: 'Traditional',
     difficulty: 'easy',
     style: 'Scottish folk',
+    genre: 'folk',
     key: 'G',
     bpm: 80,
     source: 'public-domain',
@@ -680,6 +711,7 @@ export const SONGS: readonly Song[] = [
     artist: 'Traditional',
     difficulty: 'easy',
     style: 'Japanese folk',
+    genre: 'folk',
     key: 'Am',
     bpm: 76,
     source: 'public-domain',
@@ -698,6 +730,7 @@ export const SONGS: readonly Song[] = [
     artist: 'Traditional',
     difficulty: 'easy',
     style: 'Country',
+    genre: 'country',
     key: 'G',
     bpm: 108,
     source: 'public-domain',
@@ -717,6 +750,7 @@ export const SONGS: readonly Song[] = [
     artist: 'Traditional',
     difficulty: 'medium',
     style: 'Klezmer',
+    genre: 'folk',
     key: 'Am',
     bpm: 108,
     source: 'public-domain',
@@ -740,6 +774,9 @@ export const SONGS: readonly Song[] = [
 
   // --- Movies: public-domain film classics and film-mood originals (movieSongs.ts)
   ...MOVIE_SONGS,
+
+  // --- Italian: public-domain Italian classics and Italian-mood originals (italianSongs.ts)
+  ...ITALIAN_SONGS,
 
   // --- Hard: classical pieces and advanced studies (hardSongs.ts) --------
   ...HARD_SONGS,

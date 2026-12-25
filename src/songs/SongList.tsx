@@ -1,10 +1,15 @@
-import { DIFFICULTIES, type Difficulty, type Song } from '@/content';
+import { DIFFICULTIES, GENRES, GENRE_LABELS, type Difficulty, type Song } from '@/content';
 import { tapHaptic } from '@/app/haptics';
 import { SearchIcon } from '@/ui/icons';
 import { stagger } from '@/ui/motion';
-import type { DifficultyFilter, SongFilter } from './searchSongs';
+import type { DifficultyFilter, GenreFilter, SongFilter } from './searchSongs';
 
 const FILTERS: readonly DifficultyFilter[] = ['all', ...DIFFICULTIES];
+const GENRE_FILTERS: readonly GenreFilter[] = ['all', ...GENRES];
+
+/** The same scrolling strip for both chip rows. */
+const CHIP_ROW =
+  '-mx-5 flex gap-2 overflow-x-auto overscroll-x-contain px-5 py-1 tight:py-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden';
 
 /** Only the first screenful of rows rises in, one after another; a long list never makes you wait for its tail. */
 export const RISE_ROWS = 8;
@@ -24,6 +29,15 @@ function sentenceCase(word: string): string {
 /** How many songs the list shows, as a sentence a screen reader can say. */
 function countText(count: number): string {
   return `${count} ${count === 1 ? 'song' : 'songs'}`;
+}
+
+/**
+ * Amber means "a filter is on". A pressed "All" is the resting state of its row, so
+ * it is only lifted a shade: two rows at rest would otherwise show two amber chips.
+ */
+function chipTone(isActive: boolean, isAll: boolean): string {
+  if (!isActive) return 'bg-surface-2 text-ink-dim';
+  return isAll ? 'bg-surface-3 text-ink' : 'bg-accent text-ground';
 }
 
 // min-w-11: the shortest word, All, still makes a 44px target.
@@ -74,7 +88,7 @@ export function SongList({
             instead of wrapping or squeezing; overscroll-x-contain keeps a swipe
             that runs out of chips from chaining into the page. */}
         <div
-          className="-mx-5 mt-2 flex gap-2 overflow-x-auto overscroll-x-contain px-5 py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className={`${CHIP_ROW} mt-2 tight:mt-1`}
           role="group"
           aria-label="Filter songs"
           data-testid="filter-row"
@@ -91,7 +105,7 @@ export function SongList({
                   tapHaptic();
                   onFilterChange({ ...filter, difficulty: level });
                 }}
-                className={`${CHIP} ${isActive ? 'bg-accent text-ground' : 'bg-surface-2 text-ink-dim'}`}
+                className={`${CHIP} ${chipTone(isActive, level === 'all')}`}
               >
                 {sentenceCase(level)}
               </button>
@@ -110,6 +124,28 @@ export function SongList({
           >
             Movies
           </button>
+        </div>
+
+        {/* Seven families and All: the free-text styles are far too many for chips, so the genre is the coarse bucket. A second strip, scrolling the same way. */}
+        <div className={CHIP_ROW} role="group" aria-label="Filter by genre" data-testid="genre-row">
+          {GENRE_FILTERS.map((genre) => {
+            const isActive = filter.genre === genre;
+            return (
+              <button
+                key={genre}
+                type="button"
+                aria-pressed={isActive}
+                data-testid={`genre-${genre}`}
+                onClick={() => {
+                  tapHaptic();
+                  onFilterChange({ ...filter, genre });
+                }}
+                className={`${CHIP} ${chipTone(isActive, genre === 'all')}`}
+              >
+                {genre === 'all' ? 'All' : GENRE_LABELS[genre]}
+              </button>
+            );
+          })}
         </div>
 
         {/* Said, not shown: what the filter and the search left, so they are not typed into silence. */}
