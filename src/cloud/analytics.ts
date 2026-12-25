@@ -54,6 +54,10 @@ export type AnalyticsEvents = {
   /** A username was claimed or changed. Never the name itself. */
   username_set: Record<string, never>;
   leaderboard_view: Record<string, never>;
+  /** The guitarRot Plus paywall was opened, and from where. */
+  paywall_view: { source: string };
+  /** Plus was bought. Which plan, never the price or anything about the purchase. */
+  plus_purchase: { plan: string };
 };
 
 export type AnalyticsEventName = keyof AnalyticsEvents;

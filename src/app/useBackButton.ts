@@ -5,6 +5,7 @@ import type { TabId } from './TabBar';
 
 /** What the Android Back button does, given what is on screen. */
 export type BackAction =
+  | 'close-paywall'
   | 'close-settings'
   | 'close-account'
   | 'close-lesson'
@@ -18,6 +19,8 @@ export type BackAction =
 export type QuizLayer = 'select' | 'practice' | 'run' | 'results';
 
 export type BackState = {
+  /** The guitarRot Plus paywall is open. It lies over everything, Settings included. */
+  paywallOpen?: boolean;
   settingsOpen: boolean;
   tab: TabId;
   /** A lesson is open in the Learn tab (it need not be the tab on screen). */
@@ -33,13 +36,13 @@ export type BackState = {
 };
 
 /**
- * Back peels one layer off the screen you are looking at: the Settings sheet
- * first, then the account sheet (it opens over any screen), then the lesson, song, pick or quiz run you are inside, then the tab
+ * Back peels one layer off the screen you are looking at: the paywall, then the Settings sheet, then the account sheet (it opens over any screen), then the lesson, song, pick or quiz run you are inside, then the tab
  * itself (back to the Feed), and only from the Feed does it leave the app. A
  * lesson open in the Learn tab does not count while another tab is showing:
  * closing something you cannot see would look like Back did nothing.
  */
 export function backAction({
+  paywallOpen = false,
   settingsOpen,
   tab,
   lessonOpen,
@@ -48,6 +51,7 @@ export function backAction({
   accountSheetOpen = false,
   quizLayer = 'select',
 }: BackState): BackAction {
+  if (paywallOpen) return 'close-paywall';
   if (settingsOpen) return 'close-settings';
   if (accountSheetOpen) return 'close-account';
   if (tab === 'learn' && lessonOpen) return 'close-lesson';

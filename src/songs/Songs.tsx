@@ -2,6 +2,8 @@ import { useMemo, useState } from 'react';
 import type { AudioEngine } from '@/audio';
 import { getSong, songPlayableOn, songsFor } from '@/content';
 import { useInstrument } from '@/instrument';
+import { isSongLocked } from '@/plus/gate';
+import { usePlus } from '@/plus/PlusProvider';
 import { EMPTY_FILTER, searchSongs, type SongFilter } from './searchSongs';
 import { SongList } from './SongList';
 import { SongPlayer } from './SongPlayer';
@@ -17,13 +19,17 @@ export function Songs({
   openSongId,
   onOpenSongChange,
   onSongPlayed,
+  songsPlayed = [],
 }: {
   engine: AudioEngine;
   openSongId: string | null;
   onOpenSongChange: (songId: string | null) => void;
   /** Told when a song has been heard long enough to count as played; see `SongPlayer`. */
   onSongPlayed?: (songId: string) => void;
+  /** Songs already played, from progress: they stay open without Plus. */
+  songsPlayed?: readonly string[];
 }) {
+  const { status } = usePlus();
   const { id: instrument } = useInstrument();
   const [filter, setFilter] = useState<SongFilter>(EMPTY_FILTER);
 
@@ -50,6 +56,7 @@ export function Songs({
       filter={filter}
       onFilterChange={setFilter}
       onOpen={(song) => onOpenSongChange(song.id)}
+      isLocked={(song) => isSongLocked(status, song, songsPlayed)}
     />
   );
 }

@@ -1,5 +1,6 @@
 import { DIFFICULTIES, GENRES, GENRE_LABELS, type Difficulty, type Song } from '@/content';
 import { tapHaptic } from '@/app/haptics';
+import { PlusLock } from '@/plus/PlusLock';
 import { SearchIcon } from '@/ui/icons';
 import { stagger } from '@/ui/motion';
 import type { DifficultyFilter, GenreFilter, SongFilter } from './searchSongs';
@@ -48,11 +49,14 @@ export function SongList({
   filter,
   onFilterChange,
   onOpen,
+  isLocked,
 }: {
   songs: readonly Song[];
   filter: SongFilter;
   onFilterChange: (filter: SongFilter) => void;
   onOpen: (song: Song) => void;
+  /** Songs that need Plus: marked, and still tappable (the caller opens the paywall). */
+  isLocked?: (song: Song) => boolean;
 }) {
   return (
     <div className="flex h-full min-h-0 flex-col bg-ground">
@@ -195,6 +199,7 @@ export function SongList({
                         </span>
                       </span>
                     </span>
+                    {isLocked?.(song) === true && <PlusLock />}
                   </button>
                 </li>
               );
