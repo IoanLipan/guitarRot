@@ -15,7 +15,7 @@ Publisher: **Underdog Labs S.R.L.** Contact: **guitar.rot@proton.me**. Firebase 
   - debug and upload SHA fingerprints;
   - Firestore `eur3` with rules and indexes deployed;
   - Email/Password and Google sign-in;
-  - authorized domain `guitar-rot.vercel.app` (`guitar-rot.com` and `www.guitar-rot.com` still to add).
+  - authorized domains `guitar-rot.com`, `www.guitar-rot.com` and `guitar-rot.vercel.app`.
 - **Google Analytics:** 14-month retention, Google signals off, Data Processing Amendment accepted.
 - **Code:**
   - iOS app;
@@ -46,8 +46,8 @@ Publisher: **Underdog Labs S.R.L.** Contact: **guitar.rot@proton.me**. Firebase 
 
 ## 3. Website (Vercel)
 
-- [ ] Vercel > Settings > Environment Variables (Production): the six `VITE_FIREBASE_*` values from `.env.local`, plus `VITE_AUTH_APPLE=1` once step 2 is done.
-- [ ] Merge `accounts` into `master`. Claude can do this when asked. Vercel deploys it.
+- [x] Vercel > Settings > Environment Variables (Production): the six `VITE_FIREBASE_*` values from `.env.local`. Still to add: `VITE_AUTH_APPLE=1` once step 2 is done.
+- [x] Merge `accounts` into `master`; live on https://guitar-rot.com.
 - [ ] Check it (see [`ACCOUNTS.md` §7](ACCOUNTS.md)):
   - the consent question;
   - no analytics requests before "Share usage";
