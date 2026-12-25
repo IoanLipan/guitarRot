@@ -360,6 +360,13 @@ export async function signOut(): Promise<void> {
   }
 }
 
+/** The store entitlements RevenueCat's Firebase extension writes on the account's ID token (src/plus/webStore). */
+export async function readEntitlements(forceRefresh: boolean): Promise<string[]> {
+  const { auth } = await load();
+  const claim = (await auth.currentUser?.getIdTokenResult(forceRefresh))?.claims.revenueCatEntitlements;
+  return Array.isArray(claim) ? claim.filter((id): id is string => typeof id === 'string') : [];
+}
+
 /** True when the person signed in too long ago for Firebase to let them delete the account without doing it again. */
 async function signInIsStale(user: User): Promise<boolean> {
   try {
