@@ -16,7 +16,8 @@ export function uniqueEmail(label: string): string {
 /** A username nobody has claimed (3 to 20 characters of a-z, 0-9 and _), also across runs against a long-lived emulator. */
 export function uniqueUsername(label = 'user'): string {
   const word = label.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 8) || 'user';
-  return `${word}_${Math.random().toString(36).slice(2, 10)}`;
+  // Digits only: random letters now and then spell a word the name filter refuses.
+  return `${word}_${Math.random().toFixed(8).slice(2)}`;
 }
 
 export type OobCode = { email: string; requestType: string; oobCode: string; oobLink: string };
