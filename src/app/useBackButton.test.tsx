@@ -133,3 +133,11 @@ describe('useBackButton', () => {
     });
   });
 });
+
+describe('the paywall and Back', () => {
+  it('closes the paywall first, Settings open under it or not', () => {
+    const state = { tab: 'songs' as const, lessonOpen: false, songOpen: false };
+    expect(backAction({ ...state, settingsOpen: true, paywallOpen: true })).toBe('close-paywall');
+    expect(backAction({ ...state, settingsOpen: false, paywallOpen: true })).toBe('close-paywall');
+  });
+});
